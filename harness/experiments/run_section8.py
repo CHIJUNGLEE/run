@@ -1,9 +1,10 @@
 """Run the notebook's §8 (two-tower) cells from cached base state."""
 import sys, time, pickle
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import run_cells, CACHE
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.runner import run_cells
+from harness.core.paths import CACHE
+from harness.core.context import load_context
 
 NS = load_context([16])
 NS['MODE'] = 'BOOKS'

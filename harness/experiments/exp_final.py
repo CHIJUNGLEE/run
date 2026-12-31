@@ -4,10 +4,13 @@
  C. matched replay: does the recall gain translate into Hit@2 / NDCG@2?
  D. power comparison: Hit@2 vs rank metric
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -149,6 +152,6 @@ out = dict(curve=curve.to_dict('records'), n_targets=n_t,
                           retrieved=float(res_decay[res_decay.pos > 0].retrieved.sum() / res_decay[res_decay.pos > 0].pos.sum())),
                boot_hit=paired(res_base, res_decay, 'hit'),
                boot_ndcg=paired(res_base, res_decay, 'ndcg')))
-json.dump(out, open('harness/cache/exp_final.json', 'w'), indent=1, default=str)
-res_decay.to_pickle('harness/cache/res_decay.pkl')
+json.dump(out, open(str(CACHE / 'exp_final.json'), 'w'), indent=1, default=str)
+res_decay.to_pickle(str(CACHE / 'res_decay.pkl'))
 log('saved exp_final.json')

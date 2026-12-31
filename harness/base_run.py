@@ -1,8 +1,9 @@
 """Run the notebook's setup + main experiment (cells 2,4,6,8,10,12,14) and cache state."""
 import sys, time, pickle
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import run_cells, CACHE
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root
+from harness.core.runner import run_cells
+from harness.core.paths import CACHE
 
 NS = {}
 t0 = time.time()

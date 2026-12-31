@@ -3,7 +3,8 @@ import sys, time, pickle
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np, pandas as pd
-from context import load_context
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 T0 = time.time()
 def log(*a): print(f'[{time.time()-T0:7.1f}s]', *a, flush=True)
@@ -24,7 +25,7 @@ for cap in (30000, 60000, 100000, 200000):
                      test_high_in_catalog=float(test_hi.parent_asin.isin(keep).mean())))
 ceil_df = pd.DataFrame(rows)
 log('catalog ceiling:\n' + ceil_df.to_string())
-ceil_df.to_csv('harness/cache/catalog_ceiling.csv', index=False)
+ceil_df.to_csv(str(CACHE / 'catalog_ceiling.csv'), index=False)
 
 # ---------- 2. original build_events / val_state timing ----------
 def build_events(df, min_hist):
@@ -101,5 +102,5 @@ t_vold = time.time() - t
 log(f'original val_state: {t_vold:.1f}s  users={len(val_state_old):,}')
 pickle.dump(dict(t_old=t_old, t_new=t_new, t_vold=t_vold,
                  n_events=int(len(ev_new)), n_seqs=len(seqs_new),
-                 speedup=t_old/max(t_new,1e-9)), open('harness/cache/bench_prep.pkl','wb'))
+                 speedup=t_old/max(t_new,1e-9)), open(str(CACHE / 'bench_prep.pkl'),'wb'))
 log('done')

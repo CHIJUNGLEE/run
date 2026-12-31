@@ -10,10 +10,13 @@ MRR       = mean RR over all positive steps (pos>0)
 
 Protocol: select on validation (all eligible users, 5419) -> evaluate once on test.
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -137,7 +140,7 @@ log('z: old-obj best', val_gg.obj_old.idxmax(), '| new-obj best', val_gg[val_gg.
 out = dict(val_orig=val_g.round(6).to_dict(), val_z=val_gg.round(6).to_dict(),
            ild_ref=ild_ref, n_steps=int((pv.policy == 'relevance').sum()),
            n_incand=int(pv[pv.policy == 'relevance'].n_in_cand.sum()))
-json.dump(out, open('harness/cache/exp_mrr_val.json', 'w'), indent=1, default=str)
-val_df.to_pickle('harness/cache/val_mrr.pkl')
-val_z.to_pickle('harness/cache/val_mrr_z.pkl')
+json.dump(out, open(str(CACHE / 'exp_mrr_val.json'), 'w'), indent=1, default=str)
+val_df.to_pickle(str(CACHE / 'val_mrr.pkl'))
+val_z.to_pickle(str(CACHE / 'val_mrr_z.pkl'))
 log('saved exp_mrr_val.json')

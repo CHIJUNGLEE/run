@@ -9,10 +9,13 @@ Finding to verify:
 
 Protocol (same as main experiment): select alpha on validation, evaluate once on test.
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -113,6 +116,6 @@ out = dict(val_orig=g_orig.round(6).to_dict(),
            val_z=g_z.round(6).to_dict(),
            best_orig=b_orig, best_z=b_z, bestz_by_zobj=(bz_orig, bz_z),
            test=tab.round(6).to_dict('records'))
-json.dump(out, open('harness/cache/exp_alpha.json', 'w'), indent=1, default=str)
-res_all.to_pickle('harness/cache/res_alpha.pkl')
+json.dump(out, open(str(CACHE / 'exp_alpha.json'), 'w'), indent=1, default=str)
+res_all.to_pickle(str(CACHE / 'res_alpha.pkl'))
 log('saved exp_alpha.json')

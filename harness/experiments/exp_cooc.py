@@ -5,12 +5,15 @@ scores_i = sum_{h in history} w_h * cooc(i, h)   with recency weights
 X = binary user x item matrix from the training split (catalog only).
 Also test popularity normalisation sim = cooc / pop^beta, and a blend with SVD.
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
 from scipy.sparse import csr_matrix
 from scipy.sparse import diags
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -127,6 +130,6 @@ log('bootstrap best - svd_recency:', {k: round(v, 5) for k, v in boot.items()})
 out = dict(val=val_m.round(6).to_dict(), best=best,
            test={c: float(test_m[c]) for c in test_m.index},
            n_test=int(len(test_tab)), boot=boot)
-json.dump(out, open('harness/cache/exp_cooc.json', 'w'), indent=1)
-test_tab.to_csv('harness/cache/exp_cooc_test.csv', index=False)
+json.dump(out, open(str(CACHE / 'exp_cooc.json'), 'w'), indent=1)
+test_tab.to_csv(str(CACHE / 'exp_cooc_test.csv'), index=False)
 log('saved exp_cooc.json')

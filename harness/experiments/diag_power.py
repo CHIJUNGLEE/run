@@ -1,9 +1,11 @@
 """Diagnostics: statistical power, conditional selection-stage analysis,
 and candidate-scoring variants for recall@M.  Uses cached artifacts only.
 """
-import sys, json, time, numpy as np, pandas as pd
-sys.path.insert(0, 'harness')
-from context import load_context
+import sys
+from pathlib import Path
+import json, time, numpy as np, pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -27,6 +29,7 @@ p_chance = K / M
 exp = n_cand * p_chance
 obs = {row.policy: int(row.hits) for _, row in summary.iterrows()}
 from math import exp as _exp, factorial
+from harness.core.paths import CACHE
 def p_ge(k, lam):
     return 1 - sum(_exp(-lam) * lam**j / factorial(j) for j in range(k))
 P = {pol: p_ge(h, exp) for pol, h in obs.items()}
@@ -149,5 +152,5 @@ out = dict(n_pos=n_pos, n_cat=n_cat, n_cand=n_cand, chance_exp=exp, obs=obs, p_g
            rank_q=np.quantile(ranks, [.1,.25,.5,.75,.9]).tolist(),
            rank_lt_k=float((ranks<K).mean()),
            rec_test=rec_test, rec_val=rec_val, n_test=n_test, n_val=n_val)
-json.dump(out, open('harness/cache/diag_power.json', 'w'), indent=1, default=str)
+json.dump(out, open(str(CACHE / 'diag_power.json'), 'w'), indent=1, default=str)
 log('saved diag_power.json')

@@ -1,7 +1,10 @@
 """Append §9 (diagnosis + improvements) to the notebook and validate syntax."""
 import json, ast
 
-NB = 'Amazon_Books_DynamicDPP_第1段_整理版.ipynb'
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from harness.core.paths import NOTEBOOK as NB
 nb = json.load(open(NB))
 
 

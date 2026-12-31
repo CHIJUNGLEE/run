@@ -1,11 +1,14 @@
 """§11 refinement: full validation grid for item-item co-occurrence retrieval,
 then a single test evaluation and matched-replay check.
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
 from scipy.sparse import csr_matrix
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -146,6 +149,6 @@ out = dict(val_top=val_m.head(20).round(6).to_dict(), best=best, final=best2,
            boot_full=boot,
            test_1500={c: float(tm1500[c]) for c in tm1500.index}, n_test_1500=int(len(test_tab1500)),
            boot_1500=boot1500)
-json.dump(out, open('harness/cache/exp_cooc2.json', 'w'), indent=1)
-test_tab.to_csv('harness/cache/exp_cooc2_test.csv', index=False)
+json.dump(out, open(str(CACHE / 'exp_cooc2.json'), 'w'), indent=1)
+test_tab.to_csv(str(CACHE / 'exp_cooc2_test.csv'), index=False)
 log('saved exp_cooc2.json')

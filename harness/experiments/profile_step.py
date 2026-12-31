@@ -1,9 +1,10 @@
 """Profile pieces of the notebook's two-tower training (background-safe)."""
 import sys, time, pickle
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import run_cells, CACHE
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.runner import run_cells
+from harness.core.paths import CACHE
+from harness.core.context import load_context
 from pathlib import Path as P
 import numpy as np
 

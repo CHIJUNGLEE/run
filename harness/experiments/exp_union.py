@@ -2,11 +2,14 @@
        (b) matched replay with cooc candidates (downstream Hit@2/NDCG),
        (c) co-occurrence as DPP kernel similarity S.
 """
-import sys, json, time
+import sys
+from pathlib import Path
+import json, time
 import numpy as np, pandas as pd
 from scipy.sparse import csr_matrix
-sys.path.insert(0, 'harness')
-from context import load_context
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
+from harness.core.context import load_context
+from harness.core.paths import CACHE
 
 t0 = time.time()
 def log(*a): print(f'[{time.time()-t0:6.1f}s]', *a, flush=True)
@@ -191,6 +194,6 @@ log('kernel similarity comparison (alpha=2, 40 users):\n' + sim_df.round(4).to_s
 
 out = dict(curve=curve.round(6).to_dict('records'), n_targets=nt,
            replay=cmp.round(6).to_dict('records'), sim=sim_df.round(6).to_dict())
-json.dump(out, open('harness/cache/exp_union.json', 'w'), indent=1, default=str)
-res_cooc.to_pickle('harness/cache/res_cooc.pkl')
+json.dump(out, open(str(CACHE / 'exp_union.json'), 'w'), indent=1, default=str)
+res_cooc.to_pickle(str(CACHE / 'res_cooc.pkl'))
 log('saved exp_union.json')
