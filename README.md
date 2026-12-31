@@ -165,11 +165,14 @@ harness/
   core/         paths.py runner.py context.py mrr_tools.py  ← 共通基盤
   cells/        cell_02.py … cell_32.py    ← ノートブックのコードセルの逐語コピー
   experiments/  exp_*.py diag_power.py …   ← 実験 1 本＝1 スクリプト
-  builders/     add_section9.py … add_section13.py  ← §N をノートブックに追記
-  smoke/        smoke_section10.py …        ← §N のコードセルを再実行して検証
+  builders/     add_section9.py … add_section15.py  ← §N をノートブックに追記
+  figures/      make_figures.py             ← 論文用の図 8 枚 + 表 9 本（唯一の正規実装）
+  smoke/        smoke_section10.py … smoke_section15.py  ← §N のコードセルを再実行して検証
   cache/        base.pkl + 結果 JSON/CSV（git 無視）
 docs/           FINDINGS.md LIMITATIONS.md EXPERIMENT_LOG.md CODE_MAP.md
-                AGENT_GUIDE.md THESIS_OUTLINE.md
+                AGENT_GUIDE.md THESIS_OUTLINE.md FIGURES.md
+docs/figures/   fig15_1_story.png … fig15_8_recall.png   ← 論文用の図
+docs/tables/    table1_three_walls.csv … table9_funnel.csv  ← 論文用の表
 ```
 
 詳細は `docs/` を参照：
@@ -179,6 +182,7 @@ docs/           FINDINGS.md LIMITATIONS.md EXPERIMENT_LOG.md CODE_MAP.md
 - `docs/CODE_MAP.md` — 関数・キャッシュキー・ファイルの地図
 - `docs/AGENT_GUIDE.md` — 別の AI エージェントが作業を続けるための手順書
 - `docs/THESIS_OUTLINE.md` — 修士論文の章立てと各節の主張
+- `docs/FIGURES.md` — **RQ ↔ 図 ↔ 表の対応、使い道 16 パターンの棚卸し、選定理由**
 
 ## 6. 再現のしかた（最短）
 
@@ -191,10 +195,16 @@ python3 harness/smoke/smoke_section10.py
 python3 harness/smoke/smoke_section11.py
 python3 harness/smoke/smoke_section12.py
 python3 harness/smoke/smoke_section13.py
+python3 harness/smoke/smoke_section15.py      # 図表を再生成して確認（4 秒）
 
 # 3) 個別の実験（結果は harness/cache/ に JSON で出る）
 python3 harness/experiments/exp_mrr.py        # §13 検証（約 6 分）
 python3 harness/experiments/exp_mrr_test.py   # §13 テスト（約 1.5 分）
+
+# 4) 論文用の図表（docs/figures, docs/tables に出力）
+python3 harness/experiments/exp_figdata.py    # fig_data.json（2.3 秒・再学習なし）
+python3 harness/figures/make_figures.py       # 図 8 枚 + 表 9 本（4 秒）
+python3 harness/figures/make_figures.py --list  # 図の一覧
 ```
 
 すべて `MODE = "BOOKS"`（実データ）で実行。`MODE = "SMOKE"` で合成データの機械確認も可能。

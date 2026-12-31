@@ -1,0 +1,3 @@
+contrast,rel_mde_MRR,rel_mde_Hit@2,ratio_Hit_over_MRR
+relevance->fixed_0,0.626,1.326,2.12
+fixed_0->z_fixed_1,1.303,2.406,1.85

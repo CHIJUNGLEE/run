@@ -14,6 +14,8 @@
 | §12 | 候補を足すとどうなるか | `experiments/exp_union.py` | `exp_union.json` |
 | §13 | 目的を MRR にしたら選択は変わるか | `experiments/exp_mrr.py`, `exp_mrr_test.py` | `exp_mrr_val.json`, `exp_mrr_test.json`, `test_mrr*.pkl`, `test_mrr_boot.csv` |
 | §8 参考 | 二塔検索の水準 | `experiments/run_section8.py`, `profile_step.py` | ノートブック §8 の既存結果 |
+| §11.1 再計測 | α 掃引を JSON 化 | `experiments/exp_alpha_sweep.py` | `exp_alpha_sweep.json` |
+| §15 | 論文用の図表は足りているか | `experiments/exp_figdata.py`, `figures/make_figures.py` | `fig_data.json`, `docs/figures/fig15_*.png`（8）, `docs/tables/table*.csv`（9） |
 
 ## 再現手順（1 本ずつ）
 ```bash
@@ -22,6 +24,12 @@ python3 harness/base_run.py                       # 初回のみ base.pkl
 python3 harness/experiments/exp_mrr.py            # 検証（全 eligible, 15 変種 ≈3分）
 python3 harness/experiments/exp_mrr_test.py       # テスト（1回だけ）
 python3 harness/smoke/smoke_section13.py          # ノートブック §13 の再実行
+
+# 図表（§15）
+python3 harness/experiments/exp_alpha_sweep.py    # α 掃引の再計測（2.8 秒・任意）
+python3 harness/experiments/exp_figdata.py        # fig_data.json（2.3 秒）
+python3 harness/figures/make_figures.py           # 図 8 枚 + 表 9 本（4 秒）
+python3 harness/smoke/smoke_section15.py          # 図表の合否（4 秒）
 ```
 `harness/cli.py list` で一覧、`harness/cli.py show <json> <key>` で数値確認。
 

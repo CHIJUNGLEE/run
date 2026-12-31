@@ -1,0 +1,3 @@
+contrast,better_steps,worse_steps,ties,sign_p
+relevance->fixed_0,32,85,9698,1.013e-06
+fixed_0->z_fixed_1,78,39,9698,3.962e-04

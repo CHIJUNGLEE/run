@@ -3,7 +3,9 @@
 ## ディレクトリ
 ```
 README.md                     ストーリーと全体像
-docs/                         FINDINGS / LIMITATIONS / EXPERIMENT_LOG / CODE_MAP / AGENT_GUIDE / THESIS_OUTLINE
+docs/                         FINDINGS / LIMITATIONS / EXPERIMENT_LOG / CODE_MAP / AGENT_GUIDE / THESIS_OUTLINE / FIGURES
+docs/figures/                 fig15_*.png（論文の図）
+docs/tables/                  table*.csv（論文の表）
 Amazon_Books_DynamicDPP_第1段_整理版.ipynb   本体（§1..§13, 68 セル）
 harness/
   base_run.py                 初回: セル2,4,6,8,10,12,14 を実行し cache/base.pkl
@@ -11,7 +13,8 @@ harness/
   core/  paths.py runner.py context.py mrr_tools.py
   cells/ cell_02.py .. cell_32.py      ノートブックのコードセルを逐語コピー（検証用）
   experiments/                検証・テストの実行スクリプト（結果は cache/ へ）
-  builders/                   add_sectionN.py — ノートブックへ §N を追記
+  builders/                   add_sectionN.py — ノートブックへ §N を追記（〜add_section15.py）
+  figures/make_figures.py     論文用の図 8 枚 + 表 9 本（docs/figures, docs/tables へ）
   smoke/                      smoke_sectionN.py — §N を再実行して合否
   cache/                      base.pkl と *.json/.pkl/.csv/.npy（git 管理外）
 ```
@@ -51,3 +54,19 @@ harness/
 - `exp_mrr_val.json`, `val_mrr*.pkl` — §13 検証
 - `exp_mrr_test.json`, `test_mrr*.pkl`, `test_mrr_boot.csv` — §13 テスト
 - `full_rec.npy`, `test_rec.npy`, `val_rec.csv` — recall 系の生データ
+- `exp_alpha_sweep.json` — §11.1 の α 掃引（orig / zscore × α∈{0,1,2,4,8}）の再計測
+- `fig_data.json` — **図表の数値の一元化**（22 ブロック。図はここだけを読む）
+
+## §15 図表（`harness/figures/make_figures.py`）
+| 関数 | 図 | RQ |
+|---|---|---|
+| `fig15_1` | ストーリー（4 つの転回） | 導入 |
+| `fig15_2` | 測定器の粗さ（検定力 / ILD 寄与率 / 順位 ECDF） | RQ2 |
+| `fig15_3` | 天井とファネル | RQ2 |
+| `fig15_4` | α のスケール病理と z 標準化 | RQ3 (F4) |
+| `fig15_5` | 検証フロンティアと ε-制約 | RQ1・RQ3 (F7) |
+| `fig15_6` | テストの答え + ブートストラップ | RQ1（**主図**） |
+| `fig15_7` | MDE 比較（MRR vs Hit@2） | RQ3 (F10) |
+| `fig15_8` | recall@C（候補生成） | 第 1 段 (F5/F9) |
+| `tables(D)` | 表 9 本の CSV | — |
+設計書・使い道 16 パターン・選定理由は `docs/FIGURES.md`。
