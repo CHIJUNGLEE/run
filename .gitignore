@@ -1,3 +1,5 @@
 amazon_books_dpp/
 harness/cache/
 harness/*.log
+__pycache__/
+*.pyc
